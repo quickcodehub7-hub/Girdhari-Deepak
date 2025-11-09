@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GIRDHARI DEEPAK — Wholesale goods</title>
+  <meta name="description" content="Wholesale goods in 30kg & 50kg bags. Order online and pay at shop on delivery." />
+
+  <style>
+    :root{
+      --bg:#fbfbf9;
+      --accent:#6b8f52; /* green */
+      --accent-dark:#3f5f36;
+      --accent-brown:#6e4a2e;
+      --muted:#7a7a7a;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:1100px;
+      --gap:18px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#f6f6f4);color:#222}
+    .container{max-width:var(--max-width);margin:0 auto;padding:20px}
+
+    /* Header / Nav */
+    header{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.06);position:sticky;top:0;z-index:30}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent) 0%, var(--accent-brown) 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .brand h1{margin:0;font-size:18px}
+    nav a{margin-left:14px;color:var(--accent-dark);text-decoration:none;font-weight:600}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .cart-btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;padding:28px}
+    .hero h2{margin:8px 0 12px;font-size:28px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .featured-card{background:linear-gradient(180deg, #fff, #fbfbfb);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,20,0.04)}
+
+    /* grid of products */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 16px rgba(20,20,20,0.04)}
+    .pimg{height:150px;border-radius:8px;background:linear-gradient(180deg,#fff9f0,#f3f7f1);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent-brown)}
+    .pmeta{padding:8px 0}
+    .pmeta h3{margin:0;font-size:16px}
+    .pmeta p{margin:6px 0;color:var(--muted);font-size:14px}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .controls select,.controls input[type=number]{padding:6px;border-radius:8px;border:1px solid #e6e6e6}
+    .small-btn{padding:8px 10px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+
+    /* pages */
+    section.page{display:none;padding:22px 0}
+    section.page.active{display:block}
+
+    /* cart list */
+    .cart-list{display:flex;flex-direction:column;gap:12px}
+    .cart-item{display:flex;gap:12px;align-items:center;background:#fff;padding:12px;border-radius:10px}
+    .cart-item .meta{flex:1}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+
+    /* forms */
+    form .row{display:flex;gap:12px;flex-wrap:wrap}
+    label{display:block;font-size:14px;margin-bottom:6px}
+    input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e8e8e8}
+    textarea{min-height:110px}
+    .btn{background:var(--accent-dark);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+
+    footer{padding:18px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .hero{grid-template-columns:1fr}
+      nav a{display:none}
+      .grid{grid-template-columns:1fr}
+      .topbar{padding:10px}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">GG</div>
+        <div>
+          <h1>GIRDHARI DEEPAK</h1>
+          <div style="font-size:12px;color:var(--muted)">Wholesale Goods</div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <nav>
+          <a href="#home" data-link>Home</a>
+          <a href="#products" data-link>Products</a>
+          <a href="#cart" data-link>Cart</a>
+          <a href="#checkout" data-link>Checkout</a>
+          <a href="#about" data-link>About</a>
+          <a href="#contact" data-link>Contact</a>
+        </nav>
+        <a class="cart-btn" href="#cart" data-link>View Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <h2>Welcome to Girdhari Deepak — Wholesale goods for retailers & traders</h2>
+          <p>Buy high-quality Dhaniya seeds, Sesame, and other goods in bulk. Choose 30 kg or 50 kg bags. Pay at shop after delivery.</p>
+
+          <div class="featured-card">
+            <strong>Why buy from us?</strong>
+            <ul>
+              <li>Bulk packing: 30kg and 50kg bags</li>
+              <li>Fresh & clean goods, sourced responsibly</li>
+              <li>Wholesale prices (₹ displayed per bag)</li>
+            </ul>
+            <div style="margin-top:8px"><a class="small-btn" href="#products" data-link>Browse products</a></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card" style="text-align:center">
+            <h3>Start an order</h3>
+            <p style="color:var(--muted)">Pick products on the Products page and use the cart to checkout.</p>
+            <div style="margin-top:12px;display:flex;gap:10px;justify-content:center">
+              <a class="small-btn" href="#products" data-link>Products</a>
+              <a class="small-btn" href="#contact" data-link style="background:var(--accent-brown)">Contact</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <h3 style="margin-top:18px">Featured Products</h3>
+      <div class="grid" id="featured-grid"></div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="page">
+      <h2>Products</h2>
+      <p style="color:var(--muted);margin-top:4px">Select weight & quantity. Price updates automatically in cart.</p>
+      <div class="grid" id="products-grid" style="margin-top:12px"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="page">
+      <h2>Your Cart</h2>
+      <div id="cart-list" class="cart-list" style="margin-top:12px"></div>
+      <div class="card" style="margin-top:14px">
+        <div class="cart-footer">
+          <div><strong>Total:</strong> ₹<span id="cart-total">0</span></div>
+          <div>
+            <a class="btn" href="#checkout" data-link>Proceed to Checkout</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkout" class="page">
+      <h2>Checkout</h2>
+      <p style="color:var(--muted)">Payment will be done in shop after delivery. Please fill details to place order.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div class="card">
+          <form id="order-form">
+            <div class="row">
+              <div style="flex:1">
+                <label>Name</label>
+                <input type="text" id="cust-name" required />
+              </div>
+              <div style="flex:1">
+                <label>Phone</label>
+                <input type="tel" id="cust-phone" required />
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <label>Email</label>
+              <input type="email" id="cust-email" required />
+            </div>
+            <div style="margin-top:10px">
+              <label>Address</label>
+              <textarea id="cust-address" required></textarea>
+            </div>
+
+            <div style="margin-top:10px">
+              <label>Order Notes (optional)</label>
+              <textarea id="cust-notes"></textarea>
+            </div>
+
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <div><strong>Order Total:</strong> ₹<span id="order-total">0</span></div>
+              <button class="btn" type="submit">Send Order (Email)</button>
+            </div>
+
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">Note: Payment to be done in shop after delivery.</div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3>Order Summary</h3>
+          <div id="checkout-items" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <h2>About Us</h2>
+      <div class="card" style="margin-top:12px">
+       <p>Welcome to <strong>GIRDHARI DEEPAK</strong>, your trusted partner in quality wholesale goods. For years, we’ve been serving farmers, traders, and retailers across India with premium agricultural products at honest wholesale prices.</p>
+
+
+<p>We specialize in bulk supplies of <strong>Dhaniya Seeds</strong>, <strong>Sesame Seeds</strong>, <strong>Ajwain</strong>, <strong>Kalungi</strong>, <strong>Methi</strong>, and other Goods — all carefully sourced from reliable farms to ensure freshness and purity.</p>
+
+
+<p>At <strong>GIRDHARI DEEPAK</strong>, we believe that good business starts with good relationships. That’s why we focus on trust, transparency, and timely delivery. Every order, big or small, receives our full attention and commitment to quality.</p>
+
+
+<p>Our aim is simple — to make Wholesale Goods purchasing easy, efficient, and affordable for everyone.</p>
+
+
+<p>Thank you for choosing us as your trusted wholesale supplier.<br>
+<strong>GIRDHARI DEEPAK</strong> – Supplying Quality Goods, Building Lasting Trust.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+      <h2>Contact</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div class="card">
+          <form id="contact-form">
+            <label>Name</label>
+            <input type="text" id="c-name" required />
+            <label style="margin-top:8px">Email</label>
+            <input type="email" id="c-email" required />
+            <label style="margin-top:8px">Message</label>
+            <textarea id="c-msg" required></textarea>
+            <div style="margin-top:10px">
+              <button class="btn" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3>Get in touch</h3>
+          <p style="color:var(--muted)">Phone: +91 9935400225<br/>Email: sales@greengrains.example</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>&copy; <span id="yr"></span> Girdhari Deepak — Wholesale Goods</div>
+      <div style="color:var(--muted)">Made with care • Pay in shop on delivery</div>
+    </div>
+  </footer>
+
+
+  <script>
+    // ---------- Product data ----------------
+    const PRODUCTS = [
+      {
+        id: 'dhaniya',
+        name: 'Dhaniya Seeds (Coriander)',
+        desc: 'Cleaned coriander seeds, suitable for retail and milling.',
+        img: '',
+        price: { '30': 1200, '50': 1950 } // price per bag in ₹
+      },
+      {
+        id: 'sesame',
+        name: 'Sesame Seeds',
+        desc: 'High-quality white sesame seeds for food processing.',
+        img: '',
+        price: { '30': 1500, '50': 2450 }
+      },
+      {
+        id: 'mustard',
+        name: 'Mustard Seeds',
+        desc: 'Fresh mustard seeds for oil pressing and spice markets.',
+        img: '',
+        price: { '30': 900, '50': 1450 }
+      },
+      {
+        id: 'sorghum',
+        name: 'Sorghum',
+        desc: 'Staple grain in bulk packing, great for animal feed & milling.',
+        img: '',
+        price: { '30': 800, '50': 1300 }
+      },
+      {
+        id: 'wheat',
+        name: 'Whole Wheat',
+        desc: 'Cleaned whole wheat for wholesale buyers.',
+        img: '',
+        price: { '30': 1100, '50': 1800 }
+      },
+      {
+        id: 'rice',
+        name: 'Parboiled Rice',
+        desc: 'Good-quality parboiled rice packed in bulk.',
+        img: '',
+        price: { '30': 1400, '50': 2300 }
+      }
+    ];
+
+    // ---------- Helpers ----------------
+    function qs(sel, root=document){return root.querySelector(sel)}
+    function qa(sel, root=document){return Array.from(root.querySelectorAll(sel))}
+
+    // ---------- Rendering ----------------
+    const productsGrid = qs('#products-grid');
+    const featuredGrid = qs('#featured-grid');
+
+    function createProductCard(p){
+      const card = document.createElement('div');card.className='card';
+      card.innerHTML = `
+        <div class="pimg">${p.name.split(' ')[0]}</div>
+        <div class="pmeta">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="controls">
+            <select class="weight-select" data-id="${p.id}">
+              <option value="30">30 kg — ₹${p.price['30']}</option>
+              <option value="50">50 kg — ₹${p.price['50']}</option>
+            </select>
+            <input type="number" min="1" value="1" class="qty-input" data-id="${p.id}" />
+            <button class="small-btn add-btn" data-id="${p.id}">Add to cart</button>
+          </div>
+        </div>`;
+      return card;
+    }
+
+    function renderProducts(){
+      productsGrid.innerHTML='';
+      featuredGrid.innerHTML='';
+      PRODUCTS.forEach((p,i)=>{
+        const c = createProductCard(p);
+        productsGrid.appendChild(c);
+        if(i<3){ // featured first 3
+          const f = c.cloneNode(true);
+          featuredGrid.appendChild(f);
+        }
+      });
+    }
+
+    // ---------- Cart logic (localStorage) ----------------
+    const CART_KEY = 'gg_cart_v1';
+    function readCart(){
+      try{const raw=localStorage.getItem(CART_KEY);return raw?JSON.parse(raw):[];}catch(e){return []}
+    }
+    function writeCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount();}
+
+    function addToCart(productId, weight, qty){
+      const cart = readCart();
+      const found = cart.find(it=>it.productId===productId && it.weight==weight);
+      if(found){found.qty += qty;} else {cart.push({productId,weight,qty});}
+      writeCart(cart);
+      alert('Added to cart');
+      renderCart();
+    }
+
+    function removeFromCart(index){
+      const cart = readCart();
+      cart.splice(index,1);writeCart(cart);renderCart();
+    }
+
+    function updateQty(index,newQty){
+      const cart = readCart();
+      cart[index].qty = newQty;writeCart(cart);renderCart();
+    }
+
+    function productById(id){return PRODUCTS.find(p=>p.id===id)}
+
+    function cartTotal(){
+      const cart = readCart();
+      let total=0;cart.forEach(it=>{
+        const p = productById(it.productId);
+        const bagPrice = p.price[String(it.weight)];
+        total += bagPrice * Number(it.qty);
+      });
+      return total;
+    }
+
+    function updateCartCount(){
+      const cart = readCart();
+      const count = cart.reduce((s,i)=>s+Number(i.qty),0);
+      qs('#cart-count').textContent = count;
+    }
+
+    // ---------- Render cart UI ----------------
+    function renderCart(){
+      const list = qs('#cart-list');
+      list.innerHTML='';
+      const cart = readCart();
+      cart.forEach((it,idx)=>{
+        const p = productById(it.productId);
+        const item = document.createElement('div');item.className='cart-item';
+        item.innerHTML = `
+          <div style="width:90px;height:70px;border-radius:8px;background:#fafafa;display:flex;align-items:center;justify-content:center">${p.name.split(' ')[0]}</div>
+          <div class="meta">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>${p.name}</strong><div style="color:var(--muted);font-size:13px">${p.desc}</div></div>
+              <div style="text-align:right">₹${p.price[String(it.weight)]} / bag<br/><small style='color:var(--muted)'>${it.weight} kg</small></div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+              <input type="number" min="1" value="${it.qty}" data-idx="${idx}" class="cart-qty" style="width:90px;padding:8px;border-radius:8px;border:1px solid #eee" />
+              <button class="small-btn remove-btn" data-idx="${idx}" style="background:#e05a3b">Remove</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      qs('#cart-total').textContent = cartTotal();
+      qs('#order-total').textContent = cartTotal();
+      // checkout items summary
+      const co = qs('#checkout-items');co.innerHTML='';
+      cart.forEach(it=>{
+        const p=productById(it.productId);
+        const div=document.createElement('div');div.innerHTML=`${it.qty} × ${p.name} — ${it.weight} kg — ₹${p.price[String(it.weight)]*it.qty}`;
+        co.appendChild(div);
+      });
+
+      // bind remove & qty events
+      qa('.remove-btn').forEach(btn=>btn.addEventListener('click',e=>{
+        const i = Number(e.currentTarget.dataset.idx);removeFromCart(i);
+      }));
+      qa('.cart-qty').forEach(inp=>inp.addEventListener('change',e=>{
+        const idx = Number(e.currentTarget.dataset.idx);
+        let v = Number(e.currentTarget.value); if(!v || v<1) v=1; updateQty(idx,v);
+      }));
+    }
+
+    // ---------- Event handlers for product cards ----------------
+    function bindProductActions(){
+      qa('.add-btn').forEach(btn=>btn.addEventListener('click',e=>{
+        const id = e.currentTarget.dataset.id;
+        // find weight & qty inputs nearby
+        const card = e.currentTarget.closest('.card');
+        const weight = card.querySelector('.weight-select').value;
+        const qty = Number(card.querySelector('.qty-input').value) || 1;
+        addToCart(id,weight,qty);
+      }));
+    }
+
+    // ---------- Simple SPA navigation ----------------
+    function showPage(hash){
+      const h = (hash||'#home').replace('#','');
+      qa('section.page').forEach(s=>s.classList.remove('active'));
+      const target = qs('#'+h);
+      if(target) target.classList.add('active');
+      // re-render cart when opening cart
+      if(h==='cart') renderCart();
+    }
+
+    window.addEventListener('hashchange',()=>showPage(location.hash));
+    qa('[data-link]').forEach(a=>a.addEventListener('click',e=>{
+      // let hash-nav do its job — no reload
+      const href = e.currentTarget.getAttribute('href');
+      if(href && href.startsWith('#')){e.preventDefault();location.hash=href;}
+    }));
+
+    // ---------- EmailJS integration for contact & order ----------------
+    // NOTE: Replace the following placeholders with your EmailJS details
+    const EMAILJS_USER = 'YOUR_EMAILJS_USER_OR_PUBLIC_KEY';
+    const EMAILJS_SERVICE = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_CONTACT = 'YOUR_CONTACT_TEMPLATE_ID';
+    const EMAILJS_TEMPLATE_ORDER = 'YOUR_ORDER_TEMPLATE_ID';
+
+    // load EmailJS SDK
+    (function(){
+      const s = document.createElement('script');
+      s.src = 'https://cdn.emailjs.com/sdk/3.2/email.min.js';
+      s.onload = ()=>{ if(window.emailjs) emailjs.init(EMAILJS_USER); };
+      document.head.appendChild(s);
+    })();
+
+    // Contact form send
+    qs('#contact-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const name = qs('#c-name').value; const email = qs('#c-email').value; const msg = qs('#c-msg').value;
+      try{
+        await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE_CONTACT, {from_name:name, from_email:email, message:msg});
+        alert('Message sent — we will contact you soon!');
+        qs('#contact-form').reset();
+      }catch(err){
+        console.error(err);alert('Could not send message — please check EmailJS settings (replace placeholders).');
+      }
+    });
+
+    // Order form send
+    qs('#order-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const name = qs('#cust-name').value; const phone = qs('#cust-phone').value; const email = qs('#cust-email').value;
+      const address = qs('#cust-address').value; const notes = qs('#cust-notes').value; const items = readCart();
+      if(items.length===0){alert('Cart is empty. Add products before checkout.');return}
+
+      // build order details text
+      const lines = items.map(it=>{
+        const p = productById(it.productId);
+        return `${it.qty} × ${p.name} — ${it.weight} kg — ₹${p.price[String(it.weight)]*it.qty}`;
+      }).join('\n');
+      const total = cartTotal();
+
+      const templateParams = {
+        customer_name: name,
+        customer_phone: phone,
+        customer_email: email,
+        customer_address: address,
+        order_notes: notes || '-',
+        order_items: lines,
+        order_total: '₹' + total,
+        payment_note: 'Payment to be done in shop after delivery.'
+      };
+
+      try{
+        await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE_ORDER, templateParams);
+        alert('Order sent! We will contact you.');
+        // clear cart after order
+        localStorage.removeItem(CART_KEY);
+        renderCart();
+        qs('#order-form').reset();
+        location.hash = '#home';
+      }catch(err){
+        console.error(err);alert('Could not send order — please check EmailJS settings (replace placeholders).');
+      }
+    });
+
+    // ---------- Init ----------------
+    function init(){
+      renderProducts();
+      bindProductActions();
+      renderCart();
+      updateCartCount();
+      qs('#yr').textContent = new Date().getFullYear();
+      // When DOM updates (e.g. cloning featured cards) we should re-bind events
+      // Use a tiny mutation observer to ensure add buttons work in cloned nodes
+      const mo = new MutationObserver(()=>{ setTimeout(()=>bindProductActions(),50) });
+      mo.observe(document.body, {childList:true, subtree:true});
+    }
+
+    init();
+  </script>
+</body>
+</html>
